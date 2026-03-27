@@ -12,27 +12,31 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 
+import { NativeModules } from 'react-native';
+import { useEffect } from 'react';
+
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
+  const { OSWallet } = NativeModules;
 
+  const testWallet = async () => {
+    try {
+      const docs = await OSWallet.getAllDocuments();
+      console.log('Documents:', docs);
+
+      const offer = await OSWallet.resolveOffer('test-offer-uri');
+      console.log('Offer:', offer);
+    } catch (error) {
+      console.error('Wallet error:', error);
+    }
+  };
+  useEffect(() => {
+    testWallet();
+  }, []);
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
     </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
   );
 }
 

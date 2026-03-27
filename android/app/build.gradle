@@ -110,7 +110,8 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
-
+    implementation(group: 'com.nec', name: 'core', version: '1.0.1.148')
+    implementation(group: 'com.nec', name: 'os-wallet', version: '1.0.0.202603047')
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {

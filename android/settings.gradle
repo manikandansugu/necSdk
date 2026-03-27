@@ -4,3 +4,84 @@ extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autoli
 rootProject.name = 'NecSdk'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
+// NEC Maven repositories (GitHub Packages). Credentials from android/local.properties: gitHubUser, gitHubToken
+def localPropertiesFile = new File(settings.rootDir, "local.properties")
+def localProperties = new Properties()
+if (localPropertiesFile.exists()) {
+  localPropertiesFile.withReader("UTF-8") { reader -> localProperties.load(reader) }
+}
+def gitHubUser = localProperties.getProperty("gitHubUser", "")
+def gitHubToken = localProperties.getProperty("gitHubToken", "")
+
+dependencyResolutionManagement {
+  repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+  repositories {
+    google()
+    mavenCentral()
+    maven { url "https://www.jitpack.io" }
+
+    // NEC Modules
+    maven {
+      url = uri("https://maven.pkg.github.com/necbimmobiledistribution/nec-android")
+      name = "GitHubPackages"
+      credentials {
+        username = gitHubUser
+        password = gitHubToken
+      }
+    }
+    // NECAM Core
+    maven {
+      url = uri("https://maven.pkg.github.com/necbimmobiledistribution/core-android")
+      name = "GitHubPackages"
+      credentials {
+        username = gitHubUser
+        password = gitHubToken
+      }
+    }
+    // NECAM Camera
+    maven {
+      url = uri("https://maven.pkg.github.com/necbimmobiledistribution/camera-android")
+      name = "GitHubPackages"
+      credentials {
+        username = gitHubUser
+        password = gitHubToken
+      }
+    }
+    // NECAM Wallet
+    maven {
+      url = uri("https://maven.pkg.github.com/necbimmobiledistribution/aeon-wallet-android")
+      name = "GitHubPackages"
+      credentials {
+        username = gitHubUser
+        password = gitHubToken
+      }
+    }
+    // NECAM Passive Liveliness
+    maven {
+      url = uri("https://maven.pkg.github.com/necbimmobiledistribution/passive-liveness-android")
+      name = "GitHubPackages"
+      credentials {
+        username = gitHubUser
+        password = gitHubToken
+      }
+    }
+    // NECAM NeoFace
+    maven {
+      url = uri("https://maven.pkg.github.com/necbimmobiledistribution/neoface-android")
+      name = "GitHubPackages"
+      credentials {
+        username = gitHubUser
+        password = gitHubToken
+      }
+    }
+    // Document Reader Repo
+    maven {
+      url = uri("https://maven.regulaforensics.com/RegulaDocumentReader")
+    }
+    // Walt ID
+    maven {
+      url = uri("https://maven.waltid.dev/releases")
+    }
+  }
+}
+
